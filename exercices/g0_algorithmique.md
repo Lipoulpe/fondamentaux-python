@@ -132,8 +132,18 @@ Question réflexion
 1) 2 losanges. On a 2 conditions à tester. Le prix de la commande et le lieu.
 
 2)
-![04 Logigramme Livraison](<../captures/0.4 Logigramme Livraison.png>)
-
+```mermaid
+flowchart TD
+    A([Début]) --> B[/Lire commande, lieu de livraison/]
+    B --> C{Prix commande >= 60 ?}
+    C -- Oui --> E[Livraison gratuite]
+    C -- Non --> G{Lieu de livraison == Clermont-Ferrand ?}
+    G -- Oui --> H[Livraison 3€]
+    G -- Non --> I[Livraison 6,50€]
+    E --> F([Fin])
+    H --> F
+    I --> F
+```
 ```
 DEBUT
     LIRE détails_commandes [Riom,75] ⬅️
@@ -243,8 +253,23 @@ DEBUT
 FIN
 ```
 2)
-![\[Logigramme 7.png\]](<../captures/0.4 Logigramme Livraison.png>)
-
+```mermaid
+flowchart TD
+    A([Début]) --> B[/Lire objectif, liste_montant/]
+    B --> C[ca=0\nnb_ventes=0]
+    C --> D{Reste montant ?}
+    D -- Oui --> E[Prendre le suivant]
+    E --> F[ca = ca + montant\nnb_ventes =nb_ventes + 1]
+    F --> D
+    D -- Non --> G{Objectif atteint ?}
+    G -- Oui --> H[/Afficher "Objectif atteint"/]
+    G -- Non --> I[difference = objectif - ca]
+    I --> J[/Objectif non atteint, il manque difference € /]
+    H --> K[/Afficher nb_ventes/]
+    I --> K
+    J --> K
+    K --> L([Fin])
+```
 3)
 |étapes	|ca	|nb_ventes	|etat_objectif|
 |---|---|---|---|
