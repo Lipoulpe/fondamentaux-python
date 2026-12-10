@@ -136,13 +136,15 @@ Question réflexion
 flowchart TD
     A([Début]) --> B[/Lire commande, lieu de livraison/]
     B --> C{Prix commande >= 60 ?}
-    C -- Oui --> E[Livraison gratuite]
+    C -- Oui --> E[Livraison 0]
     C -- Non --> G{Lieu de livraison == Clermont-Ferrand ?}
     G -- Oui --> H[Livraison 3€]
     G -- Non --> I[Livraison 6,50€]
-    E --> F([Fin])
+    E --> F[total = commande + livraison]
     H --> F
     I --> F
+    F --> J[/Afficher total/]
+    J --> K([Fin])
 ```
 ```
 DEBUT
