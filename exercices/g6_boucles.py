@@ -187,9 +187,116 @@ print(nb_semaine)
 
 
 # Écrivez une boucle qui demande une quantité avec input() jusqu'à ce que l'utilisateur ou l'utilisatrice tape un nombre entier positif (indice : isdigit()).
-reponse = ""
-while not reponse.isdigit() :
-    reponse = input("Choisir un nombre entier positif ")
-    
+# reponse = ""
+# while not reponse.isdigit() :
+#     reponse = input("Choisir un nombre entier positif ")
+   
 # Question de réflexion : pourquoi un for ne convient-il pas bien à la question 1 ?
 #   On ne sait pas combien de boulce il va falloir faire pour atteindre 480. 
+
+#Application 6.8 - Chercher la première grosse vente
+# Avec montants = [19.2, 4.2, 59.4, 33.6, 73.2, 7.5], affichez la position et le montant de la première vente supérieure à 50 €, puis arrêtez la recherche avec break. Affichez « Aucune grosse vente » si aucune n'est trouvée (essayez avec une liste sans grosse vente).
+montants = [19.2, 4.2, 59.4, 33.6, 73.2, 7.5]
+
+for montant in montants :
+    if(montant > 50):
+        print(f"La première grosse vente se trouve en position : {montants.index(montant)}. Avec pour valeur : {montant:.2f} €")
+        break
+
+    if(montant == montants[-1]):
+        print("Aucune grosse vente")
+
+# Question de réflexion : pourquoi arrêter la boucle dès qu'on a trouvé ? Sur un fichier d'un million de lignes, qu'est-ce que cela change ?
+#   Gain de temps, éviter de parcourir toute la liste
+
+#10. Activité de fin de guide : le bilan de la semaine
+ventes = [
+    {"id": "V001", "jour": "lundi", "magasin": "Clermont", "produit": "Carottes", "quantite": 1, "prix": 2.10},
+    {"id": "V002", "jour": "lundi", "magasin": "Clermont", "produit": "Miel de montagne", "quantite": 3, "prix": 9.90},
+    {"id": "V005", "jour": "lundi", "magasin": "Riom", "produit": "Yaourt nature", "quantite": 5, "prix": 1.50},
+    {"id": "V009", "jour": "lundi", "magasin": "Issoire", "produit": "Fromage de chèvre", "quantite": 4, "prix": 5.80},
+    {"id": "V013", "jour": "mardi", "magasin": "Clermont", "produit": "Miel de montagne", "quantite": 7, "prix": 9.90},
+    {"id": "V016", "jour": "mardi", "magasin": "Riom", "produit": "Yaourt nature", "quantite": 5, "prix": 1.50},
+    {"id": "V019", "jour": "mardi", "magasin": "Issoire", "produit": "Fromage de chèvre", "quantite": 8, "prix": 5.80},
+    {"id": "V021", "jour": "mercredi", "magasin": "Clermont", "produit": "Pommes", "quantite": 7, "prix": 3.20},
+    {"id": "V026", "jour": "mercredi", "magasin": "Riom", "produit": "Fromage de chèvre", "quantite": 2, "prix": 5.80},
+    {"id": "V030", "jour": "mercredi", "magasin": "Issoire", "produit": "Carottes", "quantite": 4, "prix": 2.10},
+]
+
+# Ajoutez à chaque vente une clé "montant" (arrondie à 2 décimales).
+for vente in ventes :
+    vente["montant"] = round(vente["quantite"] * vente["prix"],2)
+
+# Calculez le chiffre d'affaires total et le montant moyen par vente.
+ca_total = 0
+for vente in ventes :
+    ca_total += vente["montant"]
+
+montant_moyen = ca_total / len(ventes)
+
+print(f"CA Total : {ca_total:.2f} €")
+print(f"Moyenne : {montant_moyen:.2f} €")
+
+# Calculez le chiffre d'affaires par magasin et par jour.
+ca_par_jour = {}
+ca_par_magasin = {}
+
+for vente in ventes:
+    jour = vente["jour"]
+    magasin = vente["magasin"]
+    ca_par_jour[jour] = ca_par_jour.get(jour,0) + vente["montant"]
+    ca_par_magasin[magasin] = ca_par_magasin.get(magasin,0) + vente["montant"]
+
+print(f"CA par jour : {ca_par_jour}")
+print(f"CA par magasin : {ca_par_magasin}")
+
+# Construisez l'ensemble des produits vendus à Clermont et celui des produits vendus à Issoire, puis affichez les produits vendus dans les deux.
+produits_clermont = set()
+produits_issoire = set()
+
+for vente in ventes:
+    if(vente["magasin"] == "Clermont"):
+        produits_clermont.add(vente["produit"])
+    if(vente["magasin"] == "Issoire"):
+        produits_issoire.add(vente["produit"])
+
+#print(produits_clermont)
+#print(produits_issoire)
+print(f"Produits communs : {produits_clermont & produits_issoire}")
+
+# Trouvez la vente au plus gros montant (avec une boucle) et affichez son identifiant.
+plus_grosse_vente = 0
+pgv_id = ""
+for vente in ventes:
+    if(vente["montant"] > plus_grosse_vente):
+        plus_grosse_vente = vente["montant"]
+        pgv_id = vente["id"]
+
+print(f"{pgv_id} a fait le plus gros montant : {plus_grosse_vente:.2f} €")
+
+# Affichez un classement des magasins par chiffre d'affaires avec enumerate(). Pour trier les couples (magasin, CA) par CA décroissant, utilisez cette recette :
+# exemple = {"Magasin A": 120.0, "Magasin B": 95.5, "Magasin C": 140.2}
+# classement = sorted(exemple.items(), key=lambda couple: couple[1], reverse=True)
+
+classement = sorted(ca_par_magasin.items(), key=lambda x:x[1], reverse=True)
+#                                           key=lambda -> cherche l'élément/la fonction pour faire le tri
+#print(classement)
+
+for i, (magasin,montant) in enumerate(classement, start=1):
+    print(f"{i}. {magasin} avec {montant:.2f} €")
+
+# Questions de réflexion :
+# Quels motifs (accumuler, compter, filtrer, regrouper) avez-vous utilisés à chaque étape ?
+#   Ajoutez... -> accumuler
+#   Calculez... -> accumuler
+#   Calculez... -> accumuler
+#   Construisez... -> filtrer, regrouper
+#   Trouvez... -> filtrer
+#   Affichez... -> filtrer, regrouper
+
+
+# Votre programme fonctionnerait-il sans modification avec 10 000 ventes ? Qu'est-ce qui le rend « général » (guide 0) ?
+#   Oui il devrait fonctionner. L'utilisation de boucle, et de variables qui sont défini par code.
+
+# Quelle partie de votre code avez-vous écrite plusieurs fois avec de petites variations ? Notez-la : le guide 7 vous apprendra à l'écrire une seule fois.
+#   Le démarage des boucles ? Construire l'ensemble des produits ?
