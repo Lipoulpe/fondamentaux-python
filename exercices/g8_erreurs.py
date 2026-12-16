@@ -158,3 +158,13 @@ def main():
     afficher_rejets(rejets)
 
 main()
+
+# Questions de réflexion :
+# La ligne V036 ("5,80") a été corrigée et non rejetée. Quelle est la différence entre corriger une donnée et la rejeter ? Qui devrait décider de la règle ?
+#   La correction permet d'avoir une donnée utilisable, la rejeter ne le permet pas. Le data analyst, en fonction des données et de l'aisance à traiter la correction en masse
+
+# Pourquoi est-il important de compter et d'afficher les rejets plutôt que de les ignorer silencieusement ?
+#   ça peut permettre de trouver un point à corriger dans les data, et savoir le nombre de rejet permet de connaître le nombre d'informations perdues
+
+# Racontez en trois phrases la dernière erreur qui vous a bloqué·e aujourd'hui, et comment vous l'avez résolue. Ajoutez-la dans l'onglet « Questions et blocages » du suivi.
+#   La bonne utilisation des exceptions. Savoir où et quand on utilise le "try except" tout en restant pertinant.
