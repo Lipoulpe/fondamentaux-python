@@ -1,0 +1,11 @@
+Synthèse du catalogue au 16/12/26
+Produits : 10
+Prix moyen : 3.88 €
+Prix median : 3.35 €
+Produit le plus cher : Miel de montagne à 9.90 €
+Produit le moins cher : Eau gazeuse à 0.90 €
+Produit par categorie : Fruits et légumes à 2 €
+ Épicerie à 4 €
+ Crèmerie à 2 €
+ Boissons à 2 €
+Produits d'Auvergne : Pommes | Lentilles vertes | Carottes | Miel de montagne | Fromage de chèvre | Eau gazeuse | Jus de pomme
