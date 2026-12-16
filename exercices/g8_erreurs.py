@@ -69,7 +69,10 @@ def valider_prix(texte):
     if texte.strip() == "":
         raise ValueError("prix manquant")
     
-    prix = float(texte.replace(",","."))
+    try :
+        prix = float(texte.replace(",","."))
+    except ValueError:
+        raise ValueError("prix non numérique")
 
     if prix <= 0:
         raise ValueError("prix négatif ou nulle")
@@ -83,19 +86,15 @@ def nettoyer_ligne(ligne):
     Args:
         ligne (dict): la ligne a nettoyer
     """
-    try:
-        quantite = valider_quantite(ligne["quantite"])
-        prix = valider_prix(ligne["prix"])
-    except ValueError as erreur:
-        #print(f"Erreur : {erreur}")
-        return erreur
-    else:
-        #conversion des variables str en int/float
-        ligne["quantite"] = quantite
-        ligne["prix"] = prix
-        ligne["montant"] = round(quantite * prix,2)
+    quantite = valider_quantite(ligne["quantite"])
+    prix = valider_prix(ligne["prix"])
 
-        return ligne
+    return {
+            "id": ligne["id"],
+            "quantite": quantite,
+            "prix": prix,
+            "montant": round(quantite * prix, 2)
+            }
 
 def parcours_lignes(lignes):
     """Parcours de la liste lignes
@@ -109,27 +108,27 @@ def parcours_lignes(lignes):
     ventes_valides = []
     rejets = []
     for ligne in lignes:
-        ligne_propre = nettoyer_ligne(ligne)
-        if type(ligne_propre) == dict  :#Différent de None
-            
+        try :
+            ligne_propre = nettoyer_ligne(ligne)
             ventes_valides.append(ligne_propre)
-        else:
-            rejets.append((ligne["id"],ligne_propre))
+        except ValueError as erreur:
+            rejets.append((ligne["id"],erreur))
     
     return (ventes_valides,rejets)
 
-def afficher_ligne_valide(valides):
+def afficher_ligne_valide(valides,nb_ventes):
     """Afficher le nombre de lignes valides, le CA total des lignes valides
 
     Args:
         valides (list): Liste des valeurs valides, afin de les afficher
+        nb_ventes (int): Nombre de ventes total
     """
     total = 0
     for valide in valides:
         total += valide["montant"]
 
-    print(f"Nombre de lignes valides : {len(valides)}")
-    print(f"Chiffre d'affaire total : {total:.2f}")
+    print(f"Lignes valides : {len(valides)} sur {nb_ventes} €")
+    print(f"CA des lignes valides : {total:.2f}")
 
 
 def afficher_rejets(rejets):
@@ -138,12 +137,11 @@ def afficher_rejets(rejets):
     Args:
         rejets (list): Liste des rejets (id,erreur)
     """
+    print("Rejets :")
     for rejet in rejets:
-        print(f"{rejet[0]} - {rejet[1]}")
+        print(f"- {rejet[0]} : {rejet[1]}")
 
   
-
-
 def main():
     lignes = [
     {"id": "V010", "quantite": "5", "prix": "0.90"},
@@ -156,15 +154,7 @@ def main():
     ]
 
     valides,rejets = parcours_lignes(lignes)
-    afficher_ligne_valide(valides)
+    afficher_ligne_valide(valides, len(lignes))
     afficher_rejets(rejets)
 
 main()
-
-# Lignes valides : 3 sur 7
-# CA des lignes valides : 68.30 €
-# Rejets :
-# - V012 : quantité manquante
-# - V027 : quantité non numérique
-# - V040 : prix manquant
-# - V053 : quantité négative ou nulle
